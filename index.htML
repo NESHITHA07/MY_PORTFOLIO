@@ -1,0 +1,683 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neshitha D | Civil Engineering Portfolio</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #080d19;
+    --card: #111a2c;
+    --accent: #38d9c5;
+    --text: #f5f7ff;
+    --muted: #a3aec2;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.7;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+header {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    background: rgba(8,13,25,0.92);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid #ffffff15;
+}
+
+nav {
+    max-width: 1150px;
+    margin: auto;
+    padding: 18px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 800;
+    color: var(--accent);
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--muted);
+    font-size: 13px;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--accent);
+}
+
+.menu {
+    display: none;
+    font-size: 27px;
+    cursor: pointer;
+    color: var(--accent);
+}
+
+section {
+    max-width: 1150px;
+    margin: auto;
+    padding: 100px 25px;
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.hero-content {
+    max-width: 700px;
+}
+
+.tag {
+    display: inline-block;
+    color: var(--accent);
+    background: #38d9c51a;
+    border: 1px solid #38d9c550;
+    padding: 7px 16px;
+    border-radius: 30px;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 7vw, 75px);
+    line-height: 1.15;
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: var(--accent);
+}
+
+.hero h2 {
+    color: var(--muted);
+    font-size: 23px;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    color: var(--muted);
+    max-width: 600px;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    background: var(--accent);
+    color: #06121b;
+    border-radius: 8px;
+    font-weight: 700;
+    margin-right: 10px;
+    transition: .3s;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px #38d9c530;
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+}
+
+.hero-circle {
+    width: 280px;
+    height: 280px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle, #38d9c530, transparent 70%);
+    box-shadow: 0 0 60px #38d9c520;
+    font-size: 95px;
+}
+
+.section-title {
+    margin-bottom: 45px;
+}
+
+.section-title h2 {
+    font-size: 36px;
+}
+
+.section-title h2 span {
+    color: var(--accent);
+}
+
+.section-title p {
+    color: var(--muted);
+}
+
+.about-box, .card {
+    background: var(--card);
+    padding: 30px;
+    border: 1px solid #ffffff12;
+    border-radius: 15px;
+    transition: .3s;
+}
+
+.about-box p {
+    color: var(--muted);
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.stat {
+    background: #38d9c510;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+}
+
+.stat h3 {
+    color: var(--accent);
+    font-size: 30px;
+}
+
+.stat p {
+    font-size: 13px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 22px;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    border-color: var(--accent);
+}
+
+.card h3 {
+    color: var(--accent);
+    margin-bottom: 10px;
+}
+
+.card p, .card li {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.card ul {
+    padding-left: 20px;
+}
+
+.year {
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+}
+
+.skill {
+    background: #38d9c515;
+    border: 1px solid #38d9c540;
+    padding: 10px 19px;
+    border-radius: 8px;
+    color: var(--accent);
+    font-size: 14px;
+}
+
+.contact-box {
+    text-align: center;
+    background: linear-gradient(135deg,#112a37,#111a2c);
+    border: 1px solid #38d9c540;
+    padding: 50px 20px;
+    border-radius: 18px;
+}
+
+.contact-box p {
+    color: var(--muted);
+    margin: 15px 0 25px;
+}
+
+.contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: var(--muted);
+    border-top: 1px solid #ffffff15;
+    font-size: 13px;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: .7s ease;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media(max-width: 768px) {
+    .menu {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        background: #111a2c;
+        flex-direction: column;
+        text-align: center;
+        padding: 25px;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .hero {
+        flex-direction: column-reverse;
+        justify-content: center;
+        text-align: center;
+        padding-top: 130px;
+    }
+
+    .hero-circle {
+        width: 180px;
+        height: 180px;
+        font-size: 65px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .section-title h2 {
+        font-size: 29px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+    <div class="logo">ND.</div>
+
+    <div class="menu" onclick="toggleMenu()">☰</div>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#home" onclick="closeMenu()">Home</a></li>
+        <li><a href="#about" onclick="closeMenu()">About</a></li>
+        <li><a href="#education" onclick="closeMenu()">Education</a></li>
+        <li><a href="#projects" onclick="closeMenu()">Projects</a></li>
+        <li><a href="#skills" onclick="closeMenu()">Skills</a></li>
+        <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+    </ul>
+</nav>
+</header>
+
+<!-- HOME -->
+<section class="hero" id="home">
+
+    <div class="hero-content">
+        <div class="tag">WELCOME TO MY PORTFOLIO</div>
+
+        <h1>Hi, I'm <span>Neshitha D</span></h1>
+
+        <h2>Civil Engineering Student</h2>
+
+        <p>
+            Passionate about smart infrastructure, innovative drainage
+            systems, software technology and practical engineering
+            solutions. Interested in exploring ideas that make
+            everyday life better.
+        </p>
+
+        <a href="#projects" class="btn">Explore Projects</a>
+        <a href="#contact" class="btn btn-outline">Contact Me</a>
+    </div>
+
+    <div class="hero-circle">🏗️</div>
+
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+
+    <div class="section-title reveal">
+        <h2>About <span>Me</span></h2>
+        <p>Get to know me and my interests.</p>
+    </div>
+
+    <div class="about-box reveal">
+        <p>
+            I am Neshitha D, a B.E. Civil Engineering student at
+            KPR Institute of Engineering and Technology.
+            I am interested in smart infrastructure, drainage
+            systems and software-based engineering solutions.
+            I enjoy participating in technical hackathons,
+            developing innovative project ideas and learning
+            new technologies.
+        </p>
+
+        <div class="stats">
+            <div class="stat">
+                <h3>89.5%</h3>
+                <p>HSC Score</p>
+            </div>
+
+            <div class="stat">
+                <h3>97.5%</h3>
+                <p>SSLC Score</p>
+            </div>
+
+            <div class="stat">
+                <h3>2+</h3>
+                <p>Project Ideas</p>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+
+    <div class="section-title reveal">
+        <h2>My <span>Education</span></h2>
+        <p>My academic background.</p>
+    </div>
+
+    <div class="grid">
+
+        <div class="card reveal">
+            <span class="year">CURRENTLY PURSUING</span>
+            <h3>B.E. Civil Engineering</h3>
+            <p>KPR Institute of Engineering and Technology</p>
+            <p>Undergraduate Engineering</p>
+        </div>
+
+        <div class="card reveal">
+            <span class="year">2026</span>
+            <h3>Higher Secondary Certificate</h3>
+            <p>SVV Matric Higher Secondary School</p>
+            <p>Class XII - 552 / 600</p>
+            <h3>89.5%</h3>
+        </div>
+
+        <div class="card reveal">
+            <span class="year">2024</span>
+            <h3>Secondary School Leaving Certificate</h3>
+            <p>SVV Matric Higher Secondary School</p>
+            <p>Class X - 477 / 500</p>
+            <h3>97.5%</h3>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+
+    <div class="section-title reveal">
+        <h2>My <span>Projects</span></h2>
+        <p>Ideas focused on practical engineering solutions.</p>
+    </div>
+
+    <div class="grid">
+
+        <div class="card reveal">
+            <h3>01. Smart Classroom Automation System</h3>
+            <p>
+                A system idea for automating classroom electrical
+                appliances based on room usage.
+            </p>
+            <ul>
+                <li>Reduces unnecessary power wastage.</li>
+                <li>Improves classroom convenience.</li>
+                <li>Encourages energy-efficient practices.</li>
+            </ul>
+            <br>
+            <span class="year">SMART AUTOMATION</span>
+        </div>
+
+        <div class="card reveal">
+            <h3>02. Efficient Smart Drainage System</h3>
+            <p>
+                A smart approach to monitoring drainage systems
+                and identifying blockages at an early stage.
+            </p>
+            <ul>
+                <li>Supports early blockage identification.</li>
+                <li>Helps reduce water stagnation.</li>
+                <li>Supports timely maintenance.</li>
+            </ul>
+            <br>
+            <span class="year">SMART INFRASTRUCTURE</span>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- HACKATHONS -->
+<section id="hackathons">
+
+    <div class="section-title reveal">
+        <h2>Hackathon <span>Experience</span></h2>
+        <p>Learning, innovation and teamwork.</p>
+    </div>
+
+    <div class="grid">
+
+        <div class="card reveal">
+            <span class="year">PARTICIPANT</span>
+            <h3>Smart India Hackathon (SIH)</h3>
+            <p>
+                Worked on a smart agarbatti drying system
+                and packaging method.
+            </p>
+            <ul>
+                <li>Explored practical drying methods.</li>
+                <li>Worked on packaging approaches.</li>
+            </ul>
+        </div>
+
+        <div class="card reveal">
+            <span class="year">PARTICIPANT</span>
+            <h3>24-Hour Technical Hackathon – KPRIET</h3>
+            <p>
+                Worked on a Smart Classroom Automation System.
+            </p>
+            <ul>
+                <li>Collaborative technical project experience.</li>
+                <li>Problem-solving within a 24-hour time limit.</li>
+            </ul>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+
+    <div class="section-title reveal">
+        <h2>Technical <span>Skills</span></h2>
+        <p>Technologies and tools I am learning.</p>
+    </div>
+
+    <div class="card reveal">
+        <h3>Programming Languages</h3>
+        <div class="skills">
+            <span class="skill">C</span>
+            <span class="skill">C++</span>
+            <span class="skill">Python</span>
+            <span class="skill">Java (Basic)</span>
+            <span class="skill">HTML</span>
+        </div>
+
+        <br>
+
+        <h3>Tools</h3>
+        <div class="skills">
+            <span class="skill">VS Code</span>
+            <span class="skill">Microsoft Office</span>
+        </div>
+
+        <br>
+
+        <h3>Soft Skills</h3>
+        <div class="skills">
+            <span class="skill">Problem Solving</span>
+            <span class="skill">Aptitude</span>
+            <span class="skill">Interest in Software</span>
+            <span class="skill">Teamwork</span>
+        </div>
+    </div>
+
+</section>
+
+<!-- CAREER GOAL -->
+<section id="goal">
+
+    <div class="section-title reveal">
+        <h2>Career <span>Goal</span></h2>
+    </div>
+
+    <div class="about-box reveal">
+        <p>
+            To build a career in the software field or a government
+            job. I aim to combine my civil engineering knowledge
+            and interest in software to create practical solutions.
+            I believe in continuous learning, improving my skills
+            and growing as a responsible professional.
+        </p>
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+
+    <div class="contact-box reveal">
+        <h2>Let's <span style="color:var(--accent)">Connect!</span></h2>
+
+        <p>
+            Interested in collaborating, discussing projects
+            or exploring new opportunities? Feel free to contact me.
+        </p>
+
+        <div class="contact-links">
+            <a href="mailto:neshitha58@gmail.com" class="btn">
+                Email Me
+            </a>
+
+            <a href="tel:9442958888" class="btn btn-outline">
+                Call Me
+            </a>
+        </div>
+
+        <br>
+        <p>📧 neshitha58@gmail.com</p>
+        <p>📱 9442958888</p>
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 Neshitha D | Personal Portfolio</p>
+    <p>Designed with passion and creativity.</p>
+</footer>
+
+<script>
+
+// Mobile navigation
+function toggleMenu() {
+    document.getElementById("navLinks").classList.toggle("active");
+}
+
+function closeMenu() {
+    document.getElementById("navLinks").classList.remove("active");
+}
+
+// Scroll animations
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+        }
+    });
+}, {
+    threshold: 0.12
+});
+
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+});
+
+</script>
+
+</body>
+</html>
